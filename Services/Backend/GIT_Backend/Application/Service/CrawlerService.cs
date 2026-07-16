@@ -1,6 +1,5 @@
 ﻿using GIT_Backend.Application.Common;
 using GIT_Backend.Application.DTO;
-using GIT_Backend.Application.Worker;
 using GIT_Backend.Domain.Constants;
 using GIT_Backend.Domain.Entity;
 using GIT_Backend.Infra.Database;

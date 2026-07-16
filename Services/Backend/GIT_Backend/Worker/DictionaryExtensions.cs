@@ -1,8 +1,8 @@
-﻿namespace GIT_Backend.Application.Worker
+﻿namespace GIT_Backend.Worker
 {
     using System.Globalization;
 
-    public static class RedisWorkerExtensions
+    public static class DictionaryExtensions
     {
         public static string GetRequiredField(this Dictionary<string, string> values, string key)
         {

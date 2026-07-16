@@ -1,6 +1,7 @@
 ﻿using GIT_Backend.Application.Common;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace GIT_Backend.Controllers
 {
@@ -19,6 +20,7 @@ namespace GIT_Backend.Controllers
             {
                 BadRequestException => StatusCodes.Status400BadRequest,
                 NotFoundException => StatusCodes.Status404NotFound,
+                ConflictException => StatusCodes.Status409Conflict,
                 UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
                 _ => StatusCodes.Status500InternalServerError
             };
@@ -31,7 +33,7 @@ namespace GIT_Backend.Controllers
             var problemDetails = new ProblemDetails
             {
                 Status = statusCode,
-                Title = GetTitle(statusCode),
+                Title = ReasonPhrases.GetReasonPhrase(statusCode),
                 Detail = GetDetail(exception, statusCode),
                 Instance = context.Request.Path
             };
@@ -45,6 +47,12 @@ namespace GIT_Backend.Controllers
             return true;
         }
 
+        /// <summary>
+        /// 추후 Exception별로 도메인적 의미를 담은 Title을 반환할 계획이면 이 메소드 수정해서 사용하고 단순 ReasonPhrase 반환하는 용도라면 사용하지 말것
+        /// </summary>
+        /// <param name="statusCode"></param>
+        /// <returns></returns>
+        [Obsolete("단순 StatusCode -> ReasonPhrase 변환 로직이므로 Depercated됨 ")]
         private static string GetTitle(int statusCode)
         {
             return statusCode switch
@@ -52,6 +60,7 @@ namespace GIT_Backend.Controllers
                 StatusCodes.Status400BadRequest => "Bad Request",
                 StatusCodes.Status401Unauthorized => "Unauthorized",
                 StatusCodes.Status404NotFound => "Not Found",
+                StatusCodes.Status409Conflict => "Conflict",
                 _ => "Internal Server Error"
             };
         }

@@ -1,7 +1,8 @@
 @GIT_Backend_Host = https://localhost:18080
-
+@InternalApiKey = {{$dotenv Internal_API_Key}}
 
 GET {{GIT_Backend_Host}}/api/crawler/source-providers
 Accept: application/json
+X-Internal-Api-Key: {{InternalApiKey}}
 
 ###

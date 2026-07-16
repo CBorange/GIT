@@ -1,9 +1,10 @@
-﻿using System.Globalization;
-using GIT_Backend.Application.DTO;
+﻿using GIT_Backend.Application.DTO;
 using GIT_Backend.Application.Service;
+using GIT_Backend.Infra;
 using StackExchange.Redis;
+using System.Globalization;
 
-namespace GIT_Backend.Application.Worker
+namespace GIT_Backend.Worker
 {
     public sealed class CrawlContentsConsumer : BackgroundService
     {
@@ -26,6 +27,7 @@ namespace GIT_Backend.Application.Worker
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
+            using var loggingScope = LoggingScopeHelper.BeginWorkerScope(_logger, nameof(CrawlContentsConsumer));
             try
             {
                 var db = _redis.GetDatabase();

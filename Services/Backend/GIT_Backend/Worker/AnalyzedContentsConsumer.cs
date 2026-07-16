@@ -1,10 +1,11 @@
 ﻿using GIT_Backend.Application.DTO;
 using GIT_Backend.Application.Service;
 using GIT_Backend.Domain.Entity;
+using GIT_Backend.Infra;
 using StackExchange.Redis;
 using System.Globalization;
 
-namespace GIT_Backend.Application.Worker
+namespace GIT_Backend.Worker
 {
     /// <summary>
     /// Consumes analyzed content results from the Analyzer service and persists final content.
@@ -33,6 +34,7 @@ namespace GIT_Backend.Application.Worker
         {
             try
             {
+                using var loggingScope = LoggingScopeHelper.BeginWorkerScope(_logger, nameof(AnalyzedContentsConsumer));
                 var db = _redis.GetDatabase();
 
                 _logger.LogInformation(
